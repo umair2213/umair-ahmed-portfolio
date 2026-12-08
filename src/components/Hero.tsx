@@ -15,7 +15,7 @@ export function Hero() {
         <p className="mt-2 text-xl font-medium text-accent sm:text-2xl">{profile.title}</p>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{profile.intro}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">
+          <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-on-accent transition-opacity hover:opacity-90">
             Explore Projects <ArrowDown size={16} aria-hidden="true" />
           </a>
           <a href={profile.cv} download className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-accent">
@@ -30,7 +30,7 @@ export function Hero() {
         </div>
       </Reveal>
       <Reveal delay={0.1} className="justify-self-center md:justify-self-end">
-        <div className="relative h-72 w-72 overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_20px_50px_-24px_rgba(15,27,61,0.35)] sm:h-80 sm:w-80">
+        <div className="relative h-72 w-72 overflow-hidden rounded-3xl border border-line bg-surface shadow-photo sm:h-80 sm:w-80">
           <Image src={profile.photo} alt="Portrait of Umair Ahmed" fill priority sizes="(max-width: 640px) 288px, 320px" className="object-cover object-top" />
         </div>
       </Reveal>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download, Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/profile";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -20,16 +21,17 @@ export function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={profile.cv}
             download
-            className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-on-ink transition-colors hover:bg-accent hover:text-on-accent sm:inline-flex"
           >
             <Download size={15} aria-hidden="true" /> Download CV
           </a>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -48,7 +50,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <a href={profile.cv} download className="mt-2 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white">
+          <a href={profile.cv} download className="mt-2 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-on-ink">
             <Download size={15} aria-hidden="true" /> Download CV
           </a>
         </div>

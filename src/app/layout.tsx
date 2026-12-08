@@ -9,6 +9,10 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 const description =
   "Umair Ahmed is an AI Engineer working across Agentic AI, LLM applications, RAG systems and model fine-tuning.";
 
+// Runs synchronously before first paint so a saved dark theme never flashes light.
+// Defaults to light when nothing is stored or storage is unavailable.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: "Umair Ahmed — AI Engineer", template: "%s | Umair Ahmed" },
@@ -31,6 +35,9 @@ export const viewport: Viewport = { themeColor: "#f7f8fb" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );
