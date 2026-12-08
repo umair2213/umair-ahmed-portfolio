@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
-import { AmbientBackground } from "@/components/AmbientBackground";
+import { AnimatedBackground } from "@/components/AnimatedBackground";
 import "./globals.css";
+import "./background.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <AmbientBackground />
+        <AnimatedBackground />
         {children}
       </body>
     </html>
