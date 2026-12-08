@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
+import { TopoLines } from "./TopoLines";
 
-// Decorative full-page background. Server-rendered, no client JS.
-// Fixed to the viewport so it covers the whole page while scrolling. Behind all content, pointer-events: none.
-// Particle positions are derived from a fixed formula (not Math.random), so server and client markup match.
+// Decorative full-page background, replacing the earlier blue/purple aurora.
+// Fixed to the viewport so it stays behind all content while scrolling. z-index -1, pointer-events none.
+// Particle positions come from a fixed formula (not Math.random), so server and client markup match.
 
-const PARTICLE_COUNT = 24;
+const PARTICLE_COUNT = 16;
 
 function stable(seed: number, n: number): number {
   const x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453;
@@ -14,25 +15,39 @@ function stable(seed: number, n: number): number {
 const PARTICLES = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
   left: stable(i, 1) * 100,
   top: stable(i, 2) * 100,
-  size: 2 + stable(i, 3) * 3,
-  duration: 16 + stable(i, 4) * 18,
+  size: 1 + stable(i, 3) * 1.6,
+  duration: 18 + stable(i, 4) * 20,
   delay: -stable(i, 5) * 24,
-  dx: (stable(i, 6) - 0.5) * 140,
-  dy: (stable(i, 7) - 0.5) * 140,
+  dx: (stable(i, 6) - 0.5) * 120,
+  dy: (stable(i, 7) - 0.5) * 120,
 }));
 
 export function AnimatedBackground() {
   return (
     <div className="animated-bg" aria-hidden="true">
-      <div className="bg-grid" />
+      <div className="silver silver-a" />
+      <div className="silver silver-b" />
+      <div className="silver silver-c" />
 
-      <div className="aurora aurora-a" />
-      <div className="aurora aurora-b" />
+      <div className="bg-dots" />
 
-      <div className="bg-orb orb-a" />
-      <div className="bg-orb orb-b" />
-      <div className="bg-orb orb-c" />
-      <div className="bg-orb orb-d" />
+      <TopoLines />
+
+      <svg className="bg-geo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        {/* Slow-turning dashed ring, top right */}
+        <g className="geo-ring">
+          <circle cx="1150" cy="180" r="300" fill="none" strokeWidth="1" strokeDasharray="2 9" />
+        </g>
+        {/* Fine arc and diagonals, bottom left */}
+        <path className="geo-line" d="M40 820 A380 380 0 0 1 420 440" />
+        <path className="geo-line" d="M0 600 L340 260" />
+        <path className="geo-line" d="M90 900 L520 480" />
+        {/* Rotated square, lower right */}
+        <rect className="geo-line" x="1040" y="600" width="180" height="180" transform="rotate(45 1130 690)" />
+        {/* Vertical technical rule and a small crosshair */}
+        <path className="geo-line" d="M1368 0 V900" />
+        <path className="geo-line" d="M690 120 H710 M700 110 V130" />
+      </svg>
 
       <div className="bg-particles">
         {PARTICLES.map((p, i) => {
@@ -50,17 +65,7 @@ export function AnimatedBackground() {
         })}
       </div>
 
-      <svg className="bg-trails" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="trail-gradient" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" className="trail-stop-a" />
-            <stop offset="100%" className="trail-stop-b" />
-          </linearGradient>
-        </defs>
-        <path className="trail trail-1" pathLength={1500} d="M-40 700 C 280 520, 560 900, 980 560 S 1400 300, 1500 430" />
-        <path className="trail trail-2" pathLength={1500} d="M-40 180 C 340 330, 690 40, 1060 230 S 1360 390, 1490 160" />
-        <path className="trail trail-3" pathLength={1500} d="M180 960 C 500 790, 820 830, 1490 620" />
-      </svg>
+      <div className="bg-vignette" />
     </div>
   );
 }

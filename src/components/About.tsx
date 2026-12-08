@@ -4,7 +4,7 @@ import { Section } from "./Section";
 
 export function About() {
   return (
-    <Section id="about" eyebrow="About" title="Practical AI engineering">
+    <Section id="about" eyebrow="About" title="Practical AI engineering" raised>
       <div className="grid gap-10 md:grid-cols-[1.6fr_1fr]">
         <div className="space-y-5 text-lg leading-relaxed text-muted">
           {profile.about.map((p) => <p key={p}>{p}</p>)}

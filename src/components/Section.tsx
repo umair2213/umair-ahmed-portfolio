@@ -6,15 +6,18 @@ export function Section({
   eyebrow,
   headline,
   title,
+  raised = false,
   children,
 }: {
   id: string;
   eyebrow: string;
   headline?: string;
   title: string;
+  /** Gives the section a slightly different background depth, to separate it from its neighbours. */
+  raised?: boolean;
   children: ReactNode;
 }) {
-  return (
+  const section = (
     <section id={id} aria-labelledby={`${id}-title`} className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <Reveal>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
@@ -29,4 +32,7 @@ export function Section({
       <div className="mt-10">{children}</div>
     </section>
   );
+
+  // Full-bleed band behind the section; the section itself stays at max-w-6xl.
+  return raised ? <div className="bg-band">{section}</div> : section;
 }

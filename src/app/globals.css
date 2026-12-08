@@ -13,6 +13,7 @@
   --color-on-accent: #ffffff;
   --color-on-ink: #ffffff;
   --color-danger: #dc2626;
+  --color-band: rgb(240 241 245 / 0.6);
   --shadow-card: 0 12px 40px -28px rgb(15 27 61 / 0.3);
   --shadow-photo: 0 20px 50px -24px rgb(15 27 61 / 0.35);
   --shadow-lift: 0 22px 45px -22px rgb(79 70 229 / 0.28);
@@ -21,19 +22,20 @@
 }
 
 :root[data-theme="dark"] {
-  --color-bg: #0b1120;
-  --color-surface: #131b2e;
-  --color-ink: #e6eaf5;
-  --color-muted: #98a2bd;
-  --color-line: #263250;
-  --color-accent: #818cf8;
-  --color-accent-soft: #1d2250;
-  --color-on-accent: #0b1120;
-  --color-on-ink: #0b1120;
+  --color-bg: #050505;
+  --color-surface: #111111;
+  --color-ink: #e5e5e5;
+  --color-muted: #a3a3a3;
+  --color-line: #262626;
+  --color-accent: #e5e5e5;
+  --color-accent-soft: #1c1c1c;
+  --color-on-accent: #050505;
+  --color-on-ink: #050505;
   --color-danger: #f87171;
-  --shadow-card: 0 12px 40px -24px rgb(0 0 0 / 0.6);
-  --shadow-photo: 0 20px 50px -20px rgb(0 0 0 / 0.7);
-  --shadow-lift: 0 22px 45px -20px rgb(0 0 0 / 0.75);
+  --color-band: rgb(10 10 10 / 0.55);
+  --shadow-card: 0 14px 40px -22px rgb(0 0 0 / 0.9);
+  --shadow-photo: 0 24px 60px -24px rgb(0 0 0 / 0.9);
+  --shadow-lift: 0 22px 50px -18px rgb(0 0 0 / 0.95);
   color-scheme: dark;
 }
 

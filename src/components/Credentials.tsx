@@ -6,7 +6,7 @@ import { Section } from "./Section";
 export function Credentials() {
   const { featured, secondary } = writing;
   return (
-    <Section id="credentials" eyebrow="Certifications & Writing" title="Learning and writing">
+    <Section id="credentials" eyebrow="Certifications & Writing" title="Learning and writing" raised>
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
           <Reveal>

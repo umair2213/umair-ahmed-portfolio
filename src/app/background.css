@@ -1,35 +1,25 @@
-/* Animated background layers, used by src/components/AnimatedBackground.tsx.
-   Performance rules: animate only transform and opacity; no blur filters, no canvas, no images.
-   Everything sits in one fixed layer behind the page (z-index -1, pointer-events none). */
+/* Background layers for src/components/AnimatedBackground.tsx.
+   Monochrome: black/graphite/silver in dark mode, neutral greys and soft silver in light mode.
+   Performance rules: animate only transform and opacity, avoid blur filters, canvas and images. */
 
 :root {
-  --bg-aur-1: rgb(59 130 246 / 0.17);   /* electric blue */
-  --bg-aur-2: rgb(139 92 246 / 0.16);   /* soft violet */
-  --bg-aur-3: rgb(34 211 238 / 0.12);   /* cyan */
-  --bg-orb-a: rgb(79 70 229 / 0.15);
-  --bg-orb-b: rgb(139 92 246 / 0.12);
-  --bg-orb-c: rgb(56 189 248 / 0.11);
-  --bg-orb-d: rgb(59 130 246 / 0.11);
-  --bg-grid: rgb(79 70 229 / 0.055);
-  --bg-particle: rgb(79 70 229 / 0.5);
-  --bg-particle-glow: rgb(79 70 229 / 0.35);
-  --bg-trail-a: rgb(59 130 246 / 0.55);
-  --bg-trail-b: rgb(139 92 246 / 0.5);
+  --bg-line: rgb(120 120 120 / 0.16);     /* topographic strokes */
+  --bg-line-hi: rgb(163 163 163 / 0.1);
+  --bg-silver: rgb(120 120 130 / 0.07);   /* ambient light centre */
+  --bg-silver-strong: rgb(120 120 130 / 0.1);
+  --bg-dot: rgb(120 120 120 / 0.35);
+  --bg-geo: rgb(120 120 120 / 0.22);
+  --bg-shade: rgb(255 255 255 / 0);       /* vignette tint */
 }
 
 :root[data-theme="dark"] {
-  --bg-aur-1: rgb(59 130 246 / 0.3);
-  --bg-aur-2: rgb(139 92 246 / 0.26);
-  --bg-aur-3: rgb(34 211 238 / 0.2);
-  --bg-orb-a: rgb(99 102 241 / 0.24);
-  --bg-orb-b: rgb(168 85 247 / 0.18);
-  --bg-orb-c: rgb(34 211 238 / 0.16);
-  --bg-orb-d: rgb(59 130 246 / 0.2);
-  --bg-grid: rgb(129 140 248 / 0.085);
-  --bg-particle: rgb(147 197 253 / 0.9);
-  --bg-particle-glow: rgb(56 189 248 / 0.7);
-  --bg-trail-a: rgb(96 165 250 / 0.75);
-  --bg-trail-b: rgb(34 211 238 / 0.65);
+  --bg-line: rgb(90 90 90 / 0.42);
+  --bg-line-hi: rgb(163 163 163 / 0.2);
+  --bg-silver: rgb(229 229 229 / 0.06);
+  --bg-silver-strong: rgb(229 229 229 / 0.1);
+  --bg-dot: rgb(163 163 163 / 0.22);
+  --bg-geo: rgb(90 90 90 / 0.4);
+  --bg-shade: rgb(0 0 0 / 0.55);
 }
 
 .animated-bg {
@@ -41,93 +31,85 @@
   contain: strict;
 }
 
-/* 1. Subtle grid: static, faded toward the edges so it never competes with content. */
-.bg-grid {
+/* Vignette: darkens the edges so the centre reads as depth, not as a flat fill. */
+.bg-vignette {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 35%, transparent 100%);
+  background: radial-gradient(ellipse 85% 75% at 50% 42%, transparent 55%, var(--bg-shade) 100%);
 }
 
-/* 2. Aurora: two wide bands of blue, violet and cyan that drift and blend. Edges are feathered with a mask, not a blur. */
-.aurora {
+/* Fine dot matrix, very faint, static. */
+.bg-dots {
   position: absolute;
-  left: -25%;
-  width: 150%;
-  height: 46vh;
-  background: linear-gradient(
-    100deg,
-    transparent 0%,
-    var(--bg-aur-1) 26%,
-    var(--bg-aur-2) 50%,
-    var(--bg-aur-3) 72%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
-  will-change: transform;
-}
-.aurora-a {
-  top: 0;
-  transform: rotate(-9deg);
-  animation: aurora-a 16s ease-in-out infinite alternate;
-}
-.aurora-b {
-  top: 42%;
-  transform: rotate(7deg);
-  animation: aurora-b 22s ease-in-out infinite alternate;
-}
-@keyframes aurora-a {
-  from { transform: translate3d(-4%, 0, 0) rotate(-9deg) scaleY(1); }
-  to { transform: translate3d(9%, -7vh, 0) rotate(-3deg) scaleY(1.3); }
-}
-@keyframes aurora-b {
-  from { transform: translate3d(3%, 0, 0) rotate(7deg) scaleY(1.05); }
-  to { transform: translate3d(-9%, 8vh, 0) rotate(4deg) scaleY(0.82); }
+  inset: 0;
+  background-image: radial-gradient(var(--bg-dot) 0.9px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 80% 30%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 60% at 80% 30%, #000 20%, transparent 100%);
+  opacity: 0.45;
 }
 
-/* 3. Glow orbs: large soft radial gradients, each with its own path and speed. */
-.bg-orb {
+/* Ambient silver light: large, soft radial fields that drift and breathe slowly. No hard-edged circles. */
+.silver {
   position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, var(--c) 0%, transparent 100%);
-  will-change: transform;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--bg-silver-strong) 0%, var(--bg-silver) 45%, transparent 100%);
+  will-change: transform, opacity;
 }
-.orb-a { --c: var(--bg-orb-a); width: 58vmax; height: 58vmax; top: -20vmax; left: -16vmax; animation: orb-a 19s ease-in-out infinite alternate; }
-.orb-b { --c: var(--bg-orb-b); width: 50vmax; height: 50vmax; top: 30%; right: -18vmax; animation: orb-b 24s ease-in-out infinite alternate; }
-.orb-c { --c: var(--bg-orb-c); width: 44vmax; height: 44vmax; bottom: -22vmax; left: 15%; animation: orb-c 30s ease-in-out infinite alternate; }
-.orb-d { --c: var(--bg-orb-d); width: 30vmax; height: 30vmax; top: 68%; left: 58%; animation: orb-d 15s ease-in-out infinite alternate; }
+.silver-a { width: 70vmax; height: 70vmax; top: -22vmax; right: -18vmax; animation: silver-a 34s ease-in-out infinite alternate; }
+.silver-b { width: 60vmax; height: 60vmax; bottom: -26vmax; left: -18vmax; animation: silver-b 42s ease-in-out infinite alternate; }
+.silver-c { width: 38vmax; height: 38vmax; top: 38%; left: 46%; animation: silver-c 26s ease-in-out infinite alternate; }
 
-@keyframes orb-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(13vmax, 9vmax, 0) scale(1.12); }
+@keyframes silver-a {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+  to { transform: translate3d(-5vmax, 4vmax, 0) scale(1.08); opacity: 1; }
 }
-@keyframes orb-b {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-8vmax, -6vmax, 0) scale(1.12); }
+@keyframes silver-b {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+  to { transform: translate3d(5vmax, -3vmax, 0) scale(1.06); opacity: 0.6; }
 }
-@keyframes orb-c {
-  from { transform: translate3d(0, 0, 0) scale(0.95); }
-  to { transform: translate3d(7vmax, -7vmax, 0) scale(1.05); }
-}
-@keyframes orb-d {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-5vmax, 4vmax, 0) scale(0.88); }
+@keyframes silver-c {
+  from { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.5; }
+  to { transform: translate3d(-3vmax, 3vmax, 0) scale(1.1); opacity: 0.9; }
 }
 
-/* 4. Floating particles: small glowing dots. Each has its own duration, delay and drift (set inline). */
+/* Topographic contour lines. The paths are morphed in JS by framer-motion (TopoLines.tsx);
+   this layer only handles placement and the text-protecting mask. */
+.bg-topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 68% 46%, #000 45%, rgb(0 0 0 / 0.35) 100%);
+  mask-image: radial-gradient(ellipse 62% 72% at 68% 46%, #000 45%, rgb(0 0 0 / 0.35) 100%);
+}
+.topo-line { fill: none; stroke-width: 1; stroke-linejoin: round; }
+.topo-dim { stroke: var(--bg-line); }
+.topo-hi { stroke: var(--bg-line-hi); }
+
+/* Geometric layer: fine architectural lines. The large ring turns very slowly. */
+.bg-geo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.geo-line { fill: none; stroke: var(--bg-geo); stroke-width: 1; }
+.geo-ring circle { stroke: var(--bg-geo); }
+.geo-ring { transform-box: fill-box; transform-origin: center; animation: geo-spin 150s linear infinite; }
+@keyframes geo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Floating particles: tiny white and grey points with slow drift and gentle opacity change. */
 .bg-particles { position: absolute; inset: 0; }
 .particle {
   position: absolute;
   display: block;
   border-radius: 9999px;
-  background: var(--bg-particle);
-  box-shadow: 0 0 6px 1px var(--bg-particle-glow);
-  opacity: 0.7;
+  background: var(--bg-particle, #e5e5e5);
+  opacity: 0.6;
   animation-name: float-particle;
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
@@ -135,54 +117,28 @@
 }
 @keyframes float-particle {
   0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  20% { opacity: 0.8; }
-  50% { transform: translate3d(var(--dx), var(--dy), 0); opacity: 0.6; }
-  80% { opacity: 0.8; }
+  25% { opacity: 0.6; }
+  50% { transform: translate3d(var(--dx), var(--dy), 0); opacity: 0.35; }
+  75% { opacity: 0.6; }
   100% { transform: translate3d(calc(var(--dx) * -0.5), calc(var(--dy) * 0.6), 0); opacity: 0; }
 }
 
-/* 5. Light trails: thin curved SVG paths with a short glowing segment travelling along each. */
-.bg-trails {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.55;
-}
-.trail {
-  fill: none;
-  stroke: url(#trail-gradient);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-dasharray: 140 1400;
-  animation-name: trail-flow;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-.trail-1 { animation-duration: 16s; }
-.trail-2 { animation-duration: 21s; }
-.trail-3 { animation-duration: 27s; }
-@keyframes trail-flow {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -1540; }
-}
-.trail-stop-a { stop-color: var(--bg-trail-a); }
-.trail-stop-b { stop-color: var(--bg-trail-b); }
+/* Dark-mode tones for the layers that are not theme-tokenised above. */
+:root[data-theme="dark"] .particle { --bg-particle: #e5e5e5; }
+:root:not([data-theme="dark"]) .particle { --bg-particle: #6b6b75; }
 
-/* Smaller screens: fewer particles and a shorter aurora so the layer stays light and uncluttered. */
+/* Smaller screens: fewer particles and a lighter contour layer. */
 @media (max-width: 640px) {
-  .particle:nth-child(n + 13) { display: none; }
-  .aurora { height: 38vh; }
+  .particle:nth-child(n + 11) { display: none; }
+  .silver-a { width: 90vmax; height: 90vmax; }
 }
 
-/* Reduced motion: keep the static composition (grid, aurora, orbs, particles and trails in place), stop all movement. */
+/* Reduced motion: keep the composition, stop all movement. The JS morph is skipped in TopoLines.tsx. */
 @media (prefers-reduced-motion: reduce) {
-  .aurora,
-  .bg-orb,
-  .particle,
-  .trail {
+  .silver,
+  .geo-ring,
+  .particle {
     animation: none;
   }
-  .particle { opacity: 0.55; }
-  .trail { stroke-dasharray: none; opacity: 0.35; }
+  .particle { opacity: 0.45; }
 }

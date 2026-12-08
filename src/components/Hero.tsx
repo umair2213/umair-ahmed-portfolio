@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 
 export function Hero() {
   return (
-    <section id="top" aria-label="Introduction" className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 md:grid-cols-[1.4fr_1fr] md:pt-24">
+    <section id="top" aria-label="Introduction" className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 md:grid-cols-[1.4fr_1fr] md:pt-24 overflow-x-clip">
       <Reveal>
         <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
           <MapPin size={13} aria-hidden="true" /> {profile.location}
@@ -29,7 +29,12 @@ export function Hero() {
           </a>
         </div>
       </Reveal>
-      <Reveal delay={0.1} className="justify-self-center md:justify-self-end">
+      <Reveal delay={0.1} className="relative justify-self-center md:justify-self-end">
+        {/* Soft silver light behind the portrait. Sits under the photo and never touches the text column. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[150%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--bg-silver-strong),transparent)]"
+        />
         <div className="relative h-72 w-72 overflow-hidden rounded-3xl border border-line bg-surface shadow-photo sm:h-80 sm:w-80">
           <Image src={profile.photo} alt="Portrait of Umair Ahmed" fill priority sizes="(max-width: 640px) 288px, 320px" className="object-cover object-top" />
         </div>

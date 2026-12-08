@@ -4,7 +4,7 @@ import { Section } from "./Section";
 
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Experience" title="Where I've worked">
+    <Section id="experience" eyebrow="Experience" title="Where I've worked" raised>
       <ol className="space-y-6">
         {experience.map((e, i) => (
           <li key={e.role + e.company}>
