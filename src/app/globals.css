@@ -15,6 +15,7 @@
   --color-danger: #dc2626;
   --shadow-card: 0 12px 40px -28px rgb(15 27 61 / 0.3);
   --shadow-photo: 0 20px 50px -24px rgb(15 27 61 / 0.35);
+  --shadow-lift: 0 22px 45px -22px rgb(79 70 229 / 0.28);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
@@ -32,14 +33,75 @@
   --color-danger: #f87171;
   --shadow-card: 0 12px 40px -24px rgb(0 0 0 / 0.6);
   --shadow-photo: 0 20px 50px -20px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 22px 45px -20px rgb(0 0 0 / 0.75);
   color-scheme: dark;
+}
+
+/* Ambient background orb colours (soft, low opacity). */
+:root {
+  --orb-a: rgb(79 70 229 / 0.14);
+  --orb-b: rgb(139 92 246 / 0.10);
+  --orb-c: rgb(56 189 248 / 0.08);
+}
+:root[data-theme="dark"] {
+  --orb-a: rgb(129 140 248 / 0.16);
+  --orb-b: rgb(167 139 250 / 0.11);
+  --orb-c: rgb(56 189 248 / 0.07);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: light; }
 body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; transition: background-color 0.3s ease, color 0.3s ease; }
 ::selection { background: var(--color-accent-soft); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+/* Ambient background: three soft radial orbs drifting slowly behind all content.
+   Animates only transform and opacity (compositor-friendly); no blur filter, so repaints stay cheap. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--c) 0%, transparent 100%);
+  will-change: transform;
+}
+.orb-a { --c: var(--orb-a); width: 55vmax; height: 55vmax; top: -18vmax; left: -15vmax; animation: drift-a 28s ease-in-out infinite alternate; }
+.orb-b { --c: var(--orb-b); width: 48vmax; height: 48vmax; top: 35%; right: -18vmax; animation: drift-b 34s ease-in-out infinite alternate; }
+.orb-c { --c: var(--orb-c); width: 42vmax; height: 42vmax; bottom: -20vmax; left: 20%; animation: drift-c 40s ease-in-out infinite alternate; }
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-7vmax, -5vmax, 0) scale(1.1); }
+}
+@keyframes drift-c {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vmax, -6vmax, 0) scale(0.95); }
+}
+
+/* Card hover: lift, slight scale, deeper shadow and an accent-tinted border.
+   Hover effects only apply on devices with a real pointer, so touch screens don't get sticky hovers. */
+.lift {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   body { transition: none; }
+  .orb { animation: none; }
+  .lift { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .lift:hover { transform: none; }
 }

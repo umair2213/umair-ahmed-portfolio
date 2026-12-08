@@ -6,10 +6,10 @@ export function Experience() {
   return (
     <Section id="experience" eyebrow="Experience" title="Where I've worked">
       <ol className="space-y-6">
-        {experience.map((e) => (
+        {experience.map((e, i) => (
           <li key={e.role + e.company}>
-            <Reveal>
-              <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <Reveal delay={i * 0.08}>
+              <div className="lift rounded-2xl border border-line bg-surface p-6 sm:p-8">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold">{e.role} <span className="font-normal text-muted">· {e.company}</span></h3>
                   <p className="font-mono text-xs text-muted">{e.period}</p>

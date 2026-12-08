@@ -7,8 +7,8 @@ import { Section } from "./Section";
 function ProjectCard({ p, index }: { p: Project; index: number }) {
   const hasMedia = p.images.length > 0 || Boolean(p.video);
   return (
-    <Reveal className="h-full">
-      <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+    <Reveal className="h-full" delay={index * 0.08}>
+      <article className="lift flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
         {hasMedia && (
           <div className="space-y-3 border-b border-line bg-bg p-3 sm:p-4">
             {p.video && (
