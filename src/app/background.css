@@ -56,21 +56,40 @@
   background: radial-gradient(closest-side, var(--bg-silver-strong) 0%, var(--bg-silver) 45%, transparent 100%);
   will-change: transform, opacity;
 }
-.silver-a { width: 70vmax; height: 70vmax; top: -22vmax; right: -18vmax; animation: silver-a 34s ease-in-out infinite alternate; }
-.silver-b { width: 60vmax; height: 60vmax; bottom: -26vmax; left: -18vmax; animation: silver-b 42s ease-in-out infinite alternate; }
-.silver-c { width: 38vmax; height: 38vmax; top: 38%; left: 46%; animation: silver-c 26s ease-in-out infinite alternate; }
+.silver-a { width: 70vmax; height: 70vmax; top: -22vmax; right: -18vmax; animation: silver-a 18s ease-in-out infinite alternate; }
+.silver-b { width: 60vmax; height: 60vmax; bottom: -26vmax; left: -18vmax; animation: silver-b 22s ease-in-out infinite alternate; }
+.silver-c { width: 38vmax; height: 38vmax; top: 38%; left: 46%; animation: silver-c 14s ease-in-out infinite alternate; }
 
 @keyframes silver-a {
   from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
-  to { transform: translate3d(-5vmax, 4vmax, 0) scale(1.08); opacity: 1; }
+  to { transform: translate3d(-9vmax, 7vmax, 0) scale(1.16); opacity: 1; }
 }
 @keyframes silver-b {
   from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
-  to { transform: translate3d(5vmax, -3vmax, 0) scale(1.06); opacity: 0.6; }
+  to { transform: translate3d(8vmax, -6vmax, 0) scale(1.12); opacity: 0.5; }
 }
 @keyframes silver-c {
   from { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.5; }
-  to { transform: translate3d(-3vmax, 3vmax, 0) scale(1.1); opacity: 0.9; }
+  to { transform: translate3d(-6vmax, 5vmax, 0) scale(1.2); opacity: 0.95; }
+}
+
+/* Light sheen: a soft silver band sweeping slowly across the page, every ~14s. */
+.sheen {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 42vmax;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, var(--bg-silver-strong), transparent);
+  transform: translate3d(-60vmax, 0, 0) skewX(-18deg);
+  animation: sheen-sweep 14s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes sheen-sweep {
+  0%, 35% { transform: translate3d(-60vmax, 0, 0) skewX(-18deg); opacity: 0; }
+  45% { opacity: 1; }
+  65% { opacity: 1; }
+  80%, 100% { transform: translate3d(160vmax, 0, 0) skewX(-18deg); opacity: 0; }
 }
 
 /* Topographic contour lines. The paths are morphed in JS by framer-motion (TopoLines.tsx);
@@ -96,7 +115,7 @@
 }
 .geo-line { fill: none; stroke: var(--bg-geo); stroke-width: 1; }
 .geo-ring circle { stroke: var(--bg-geo); }
-.geo-ring { transform-box: fill-box; transform-origin: center; animation: geo-spin 150s linear infinite; }
+.geo-ring { transform-box: fill-box; transform-origin: center; animation: geo-spin 80s linear infinite; }
 @keyframes geo-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -129,16 +148,18 @@
 
 /* Smaller screens: fewer particles and a lighter contour layer. */
 @media (max-width: 640px) {
-  .particle:nth-child(n + 11) { display: none; }
+  .particle:nth-child(n + 15) { display: none; }
   .silver-a { width: 90vmax; height: 90vmax; }
 }
 
 /* Reduced motion: keep the composition, stop all movement. The JS morph is skipped in TopoLines.tsx. */
 @media (prefers-reduced-motion: reduce) {
   .silver,
+  .sheen,
   .geo-ring,
   .particle {
     animation: none;
   }
+  .sheen { display: none; }
   .particle { opacity: 0.45; }
 }

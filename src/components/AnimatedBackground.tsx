@@ -5,7 +5,7 @@ import { TopoLines } from "./TopoLines";
 // Fixed to the viewport so it stays behind all content while scrolling. z-index -1, pointer-events none.
 // Particle positions come from a fixed formula (not Math.random), so server and client markup match.
 
-const PARTICLE_COUNT = 16;
+const PARTICLE_COUNT = 22;
 
 function stable(seed: number, n: number): number {
   const x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453;
@@ -16,7 +16,7 @@ const PARTICLES = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
   left: stable(i, 1) * 100,
   top: stable(i, 2) * 100,
   size: 1 + stable(i, 3) * 1.6,
-  duration: 18 + stable(i, 4) * 20,
+  duration: 12 + stable(i, 4) * 16,
   delay: -stable(i, 5) * 24,
   dx: (stable(i, 6) - 0.5) * 120,
   dy: (stable(i, 7) - 0.5) * 120,
@@ -28,6 +28,7 @@ export function AnimatedBackground() {
       <div className="silver silver-a" />
       <div className="silver silver-b" />
       <div className="silver silver-c" />
+      <div className="sheen" />
 
       <div className="bg-dots" />
 

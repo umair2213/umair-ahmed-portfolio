@@ -42,14 +42,14 @@ export function TopoLines() {
     <svg className="bg-topo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {CONTOURS.map((c, i) => {
         const from = ring(c, 0);
-        const to = ring(c, 1.15);
+        const to = ring(c, 2.1);
         return (
           <motion.path
             key={i}
             className={`topo-line ${c.hi ? "topo-hi" : "topo-dim"}`}
             d={from}
             animate={reduce ? undefined : { d: [from, to, from] }}
-            transition={reduce ? undefined : { duration: 26 + i * 3, repeat: Infinity, ease: "easeInOut" }}
+            transition={reduce ? undefined : { duration: 13 + i * 2, repeat: Infinity, ease: "easeInOut" }}
           />
         );
       })}
