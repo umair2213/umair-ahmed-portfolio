@@ -1,26 +1,8 @@
-import type { CSSProperties } from "react";
 import { TopoLines } from "./TopoLines";
+import { ParticleNetwork } from "./ParticleNetwork";
 
-// Decorative full-page background, replacing the earlier blue/purple aurora.
-// Fixed to the viewport so it stays behind all content while scrolling. z-index -1, pointer-events none.
-// Particle positions come from a fixed formula (not Math.random), so server and client markup match.
-
-const PARTICLE_COUNT = 22;
-
-function stable(seed: number, n: number): number {
-  const x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453;
-  return x - Math.floor(x); // 0..1
-}
-
-const PARTICLES = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
-  left: stable(i, 1) * 100,
-  top: stable(i, 2) * 100,
-  size: 1 + stable(i, 3) * 1.6,
-  duration: 12 + stable(i, 4) * 16,
-  delay: -stable(i, 5) * 24,
-  dx: (stable(i, 6) - 0.5) * 120,
-  dy: (stable(i, 7) - 0.5) * 120,
-}));
+// Decorative full-page background. Fixed to the viewport so it stays behind all content while scrolling.
+// z-index -1, pointer-events none. The particle network is a canvas layer; everything else is CSS or SVG.
 
 export function AnimatedBackground() {
   return (
@@ -50,21 +32,7 @@ export function AnimatedBackground() {
         <path className="geo-line" d="M690 120 H710 M700 110 V130" />
       </svg>
 
-      <div className="bg-particles">
-        {PARTICLES.map((p, i) => {
-          const style = {
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            width: `${p.size}px`,
-            height: `${p.size}px`,
-            animationDuration: `${p.duration}s`,
-            animationDelay: `${p.delay}s`,
-            "--dx": `${p.dx}px`,
-            "--dy": `${p.dy}px`,
-          } as CSSProperties;
-          return <span key={i} className="particle" style={style} />;
-        })}
-      </div>
+      <ParticleNetwork />
 
       <div className="bg-vignette" />
     </div>

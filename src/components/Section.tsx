@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
+import { ScrambleTitle } from "./ScrambleTitle";
 
 export function Section({
   id,
@@ -27,7 +28,7 @@ export function Section({
             <span aria-hidden="true" className="mt-3 block h-1 w-12 rounded-full bg-accent" />
           </p>
         )}
-        <h2 id={`${id}-title`} className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+        <ScrambleTitle id={`${id}-title`} text={title} className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" />
       </Reveal>
       <div className="mt-10">{children}</div>
     </section>

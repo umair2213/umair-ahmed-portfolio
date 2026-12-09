@@ -1,6 +1,11 @@
+export type ProjectCategory = "LLM agents & RAG" | "Audio & ML" | "LLM fine-tuning" | "Full-stack web" | "Java & OOP";
+
 export type Project = {
   slug: string;
   name: string;
+  category: ProjectCategory;
+  /** Shown in the featured grid at the top of the projects section. */
+  featured?: boolean;
   /** One line: the problem the project addresses. */
   problem: string;
   /** What the system does and how it is structured, in plain technical language. */
@@ -21,6 +26,8 @@ export const projects: Project[] = [
   {
     slug: "ai-research-assistant",
     name: "AI Research Assistant",
+    category: "LLM agents & RAG",
+    featured: true,
     problem: "Researching a topic means collecting sources from several places, reading them, and writing a structured summary by hand.",
     overview:
       "A multi-agent system built with LangGraph. A topic goes in and a structured report comes out. A supervisor node routes the work between specialised agents, and a Streamlit UI shows live agent activity.",
@@ -46,6 +53,8 @@ export const projects: Project[] = [
   {
     slug: "hum-to-search",
     name: "Hum-to-Search",
+    category: "Audio & ML",
+    featured: true,
     problem: "Finding a song from a hummed tune when the title and lyrics are unknown.",
     overview:
       "An offline query-by-humming system. It matches a hummed melody, or an uploaded clip, to songs in a collection by melodic contour, not by singer, lyrics, instrumentation or key.",
@@ -74,6 +83,7 @@ export const projects: Project[] = [
   {
     slug: "open-source-ai-classification",
     name: "Open-Source AI Classification System",
+    category: "LLM fine-tuning",
     problem: "Routing e-commerce customer-support messages into categories without depending on a closed, paid model.",
     overview:
       "A classification system built around open-source LLMs. It evaluates candidate models on support messages and returns each category as structured JSON with a confidence value.",
@@ -97,6 +107,7 @@ export const projects: Project[] = [
   {
     slug: "dreamsketch-ai",
     name: "DreamSketch AI",
+    category: "Full-stack web",
     problem: "Turning a plain-language description of a house into a draft 2D floor plan.",
     overview:
       "A web application where a user describes a house. An LLM converts the description into a structured brief, and a rule-based engine lays out the rooms as a 2D SVG floor plan.",
@@ -115,6 +126,7 @@ export const projects: Project[] = [
   {
     slug: "showroom-management-system",
     name: "Showroom Management System",
+    category: "Java & OOP",
     problem: "Recording car purchases and resales and keeping their history in one place.",
     overview:
       "A Java console application for a car showroom. It records purchases and sales through a menu-driven interface and keeps purchase and sales history for review.",

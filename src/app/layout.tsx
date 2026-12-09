@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { CursorSpotlight } from "@/components/CursorSpotlight";
 import "./globals.css";
 import "./background.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <AnimatedBackground />
+        <CursorSpotlight />
         {children}
       </body>
     </html>
