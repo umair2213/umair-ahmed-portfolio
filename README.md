@@ -26,7 +26,7 @@ paint, so there is no flash. Colours are CSS tokens in `src/app/globals.css`; da
 ## Contact form
 The form uses a `mailto:` link, with no backend, SMTP or credentials. On submit, the fields are validated in
 the browser, then a `mailto:` URL is built (recipient `profile.email`, subject from the Subject field or
-"Portfolio Contact", and name, email and message in the body, all URL-encoded) and opened. The visitor's
+"Portfolio Contact", and the message as the body, URL-encoded) and opened. The visitor's
 own email app opens with the message ready, and they press Send there. The site never sends mail itself,
 so the page only says the email app was opened, not that the message was delivered.
 

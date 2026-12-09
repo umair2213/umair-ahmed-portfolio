@@ -13,10 +13,10 @@ const DEFAULT_SUBJECT = "Portfolio Contact";
 const fieldClass =
   "w-full rounded-xl border bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:opacity-60";
 
-/** Builds a mailto: link with the visitor's details in the body. Values are URL-encoded, so line breaks and symbols survive. */
+/** Builds a mailto: link. The body holds only the message. Values are URL-encoded, so line breaks and symbols survive. */
 export function buildMailto(to: string, data: ContactInput): string {
   const subject = data.subject || DEFAULT_SUBJECT;
-  const body = [`Name: ${data.name}`, `Email: ${data.email}`, "", "Message:", data.message].join("\n");
+  const body = data.message;
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
