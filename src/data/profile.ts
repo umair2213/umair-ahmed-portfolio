@@ -26,5 +26,6 @@ export const navLinks = [
   { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#certifications", label: "Certifications" },
+  { href: "#writing", label: "Writing" },
   { href: "#contact", label: "Contact" },
 ];
