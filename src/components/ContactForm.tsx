@@ -1,74 +1,53 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
+import { profile } from "@/data/profile";
 import { CONTACT_LIMITS, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact-validation";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "opened";
 
 const EMPTY: ContactInput = { name: "", email: "", subject: "", message: "" };
-const GENERIC_FAILURE = "Your message could not be sent right now. Please try again later or reach me on LinkedIn.";
+const DEFAULT_SUBJECT = "Portfolio Contact";
 
 const fieldClass =
   "w-full rounded-xl border bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:opacity-60";
+
+/** Builds a mailto: link with the visitor's details in the body. Values are URL-encoded, so line breaks and symbols survive. */
+export function buildMailto(to: string, data: ContactInput): string {
+  const subject = data.subject || DEFAULT_SUBJECT;
+  const body = [`Name: ${data.name}`, `Email: ${data.email}`, "", "Message:", data.message].join("\n");
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export function ContactForm() {
   const [values, setValues] = useState<ContactInput>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [serverError, setServerError] = useState("");
-  const [honeypot, setHoneypot] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
-
-  const sending = status === "sending";
 
   function update(field: keyof ContactInput, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
-    if (status === "success") setStatus("idle");
+    if (status === "opened") setStatus("idle");
   }
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending) return;
 
     const result = validateContact(values);
     if (!result.ok) {
       setErrors(result.errors);
       setStatus("idle");
-      setServerError("");
       const firstInvalid = formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']");
       firstInvalid?.focus();
       return;
     }
 
     setErrors({});
-    setServerError("");
-    setStatus("sending");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypot }),
-      });
-      const data = (await response.json().catch(() => null)) as
-        | { ok?: boolean; error?: string; errors?: ContactErrors }
-        | null;
-
-      if (response.ok && data?.ok) {
-        setValues(EMPTY);
-        setStatus("success");
-        return;
-      }
-
-      if (response.status === 400 && data?.errors) setErrors(data.errors);
-      setServerError(data?.error ?? GENERIC_FAILURE);
-      setStatus("error");
-    } catch {
-      setServerError("Network error. Please check your connection and try again.");
-      setStatus("error");
-    }
+    // Opens the visitor's own email app with the message pre-filled. Nothing is sent from this site.
+    window.location.href = buildMailto(profile.email, result.data);
+    setStatus("opened");
   }
 
   const errorId = (field: keyof ContactInput) => `contact-${field}-error`;
@@ -78,7 +57,6 @@ export function ContactForm() {
       ref={formRef}
       onSubmit={onSubmit}
       noValidate
-      aria-busy={sending}
       aria-label="Contact form"
       className="relative rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8"
     >
@@ -95,7 +73,6 @@ export function ContactForm() {
             maxLength={CONTACT_LIMITS.name}
             placeholder="Your name"
             value={values.name}
-            disabled={sending}
             onChange={(e) => update("name", e.target.value)}
             aria-required="true"
             aria-invalid={Boolean(errors.name)}
@@ -118,7 +95,6 @@ export function ContactForm() {
             maxLength={CONTACT_LIMITS.email}
             placeholder="you@example.com"
             value={values.email}
-            disabled={sending}
             onChange={(e) => update("email", e.target.value)}
             aria-required="true"
             aria-invalid={Boolean(errors.email)}
@@ -139,7 +115,6 @@ export function ContactForm() {
             maxLength={CONTACT_LIMITS.subject}
             placeholder="Freelance project, role, collaboration…"
             value={values.subject}
-            disabled={sending}
             onChange={(e) => update("subject", e.target.value)}
             aria-invalid={Boolean(errors.subject)}
             aria-describedby={errors.subject ? errorId("subject") : undefined}
@@ -159,7 +134,6 @@ export function ContactForm() {
             maxLength={CONTACT_LIMITS.messageMax}
             placeholder="Tell me a little about what you have in mind."
             value={values.message}
-            disabled={sending}
             onChange={(e) => update("message", e.target.value)}
             aria-required="true"
             aria-invalid={Boolean(errors.message)}
@@ -181,52 +155,29 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Honeypot: hidden from people and screen readers, but bots tend to fill it in. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="contact-website">Leave this field empty</label>
-        <input
-          id="contact-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </div>
-
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div role="status" aria-live="polite" className="min-h-5 text-sm">
-          {status === "success" && (
-            <p className="inline-flex items-center gap-2 text-accent">
-              <CheckCircle2 size={16} aria-hidden="true" />
-              Thanks, your message has been sent. I&apos;ll get back to you soon.
+          {status === "opened" && (
+            <p className="inline-flex items-start gap-2 text-accent">
+              <CheckCircle2 size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+              <span>
+                Your email app should now be open with your message ready. Press Send there to deliver it. If nothing
+                opened, email me directly at{" "}
+                <a href={`mailto:${profile.email}`} className="font-medium underline underline-offset-4">
+                  {profile.email}
+                </a>
+                .
+              </span>
             </p>
           )}
         </div>
         <button
           type="submit"
-          disabled={sending}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-on-accent transition-opacity hover:opacity-90"
         >
-          {sending ? (
-            <>
-              <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Sending…
-            </>
-          ) : (
-            <>
-              <Send size={16} aria-hidden="true" /> Send Message
-            </>
-          )}
+          <Send size={16} aria-hidden="true" /> Open in Email
         </button>
       </div>
-
-      {status === "error" && serverError && (
-        <p role="alert" className="mt-4 inline-flex items-start gap-2 text-sm text-danger">
-          <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
-          {serverError}
-        </p>
-      )}
     </form>
   );
 }

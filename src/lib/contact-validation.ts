@@ -1,5 +1,4 @@
-// Pure validation shared by the contact form (client) and the API route (server).
-// Keep this file free of Node-only imports so it can run in the browser.
+// Pure validation for the contact form. Runs in the browser before the mailto: link is opened.
 
 export const CONTACT_LIMITS = {
   name: 100,
@@ -8,9 +7,6 @@ export const CONTACT_LIMITS = {
   messageMin: 10,
   messageMax: 3000,
 } as const;
-
-/** Maximum accepted request body size, in bytes. */
-export const MAX_BODY_BYTES = 12_000;
 
 export type ContactInput = {
   name: string;
