@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useScroll, useSpring, useTransform, useReducedMotion, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 import { profile } from "@/data/profile";
+import { withBasePath } from "@/lib/base-path";
 
 // Portrait with a pointer-driven parallax, a slow scroll parallax, and floating technology chips.
 // Chips move at different depths from the portrait. Pointer effects are fine-pointer only; the float loop stops under reduced motion.
@@ -91,7 +92,7 @@ export function HeroPortrait() {
           style={reduce ? undefined : { y: scrollY }}
           className="relative h-72 w-72 overflow-hidden rounded-3xl border border-line bg-surface shadow-photo sm:h-80 sm:w-80"
         >
-          <Image src={profile.photo} alt="Portrait of Umair Ahmed" fill priority sizes="(max-width: 640px) 288px, 320px" className="object-cover object-top" />
+          <Image src={withBasePath(profile.photo)} alt="Portrait of Umair Ahmed" fill priority sizes="(max-width: 640px) 288px, 320px" className="object-cover object-top" />
         </motion.div>
       </motion.div>
 

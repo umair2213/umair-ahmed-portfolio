@@ -1,5 +1,6 @@
 import { ArrowDown, Download, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
+import { withBasePath } from "@/lib/base-path";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import { HeroPortrait } from "./HeroPortrait";
 import { MagneticLink } from "./MagneticLink";
@@ -26,7 +27,7 @@ export function Hero() {
           <MagneticLink href="#projects" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-on-accent hover:opacity-90">
             Explore Projects <ArrowDown size={16} aria-hidden="true" />
           </MagneticLink>
-          <MagneticLink href={profile.cv} download className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium hover:border-accent">
+          <MagneticLink href={withBasePath(profile.cv)} download className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium hover:border-accent">
             <Download size={16} aria-hidden="true" /> Download CV
           </MagneticLink>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:text-ink">

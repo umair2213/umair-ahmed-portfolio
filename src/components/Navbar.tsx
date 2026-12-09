@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/profile";
+import { withBasePath } from "@/lib/base-path";
 import { ThemeToggle } from "./ThemeToggle";
 
 // Tracks which section is in the reading band near the top of the viewport.
@@ -74,7 +75,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
-            href={profile.cv}
+            href={withBasePath(profile.cv)}
             download
             className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-on-ink transition-all duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.97] sm:inline-flex"
           >
@@ -118,7 +119,7 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
-            <a href={profile.cv} download className="mt-2 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-on-ink">
+            <a href={withBasePath(profile.cv)} download className="mt-2 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-on-ink">
               <Download size={15} aria-hidden="true" /> Download CV
             </a>
           </motion.div>

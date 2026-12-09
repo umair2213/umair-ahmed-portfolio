@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Project, ProjectCategory } from "@/data/projects";
+import { withBasePath } from "@/lib/base-path";
 import { TiltCard } from "./TiltCard";
 
 // Filterable list of every project, with a detail dialog. Content comes only from the project data (repo-backed facts).
@@ -166,8 +167,8 @@ function ProjectModal({ project: p, onClose }: { project: Project; onClose: () =
         {hasMedia && (
           <div className="mt-6 space-y-3">
             {p.video && (
-              <video controls preload="none" playsInline poster={p.video.poster} className="aspect-video w-full rounded-xl border border-line bg-black">
-                <source src={p.video.src} type="video/mp4" />
+              <video controls preload="none" playsInline poster={withBasePath(p.video.poster)} className="aspect-video w-full rounded-xl border border-line bg-black">
+                <source src={withBasePath(p.video.src)} type="video/mp4" />
                 Your browser does not support embedded video.
               </video>
             )}
@@ -175,7 +176,7 @@ function ProjectModal({ project: p, onClose }: { project: Project; onClose: () =
               <div className="grid grid-cols-2 gap-3">
                 {p.images.map((img) => (
                   <div key={img.src} className="relative aspect-video overflow-hidden rounded-xl border border-line">
-                    <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 45vw, 300px" className="object-cover" />
+                    <Image src={withBasePath(img.src)} alt={img.alt} fill sizes="(max-width: 768px) 45vw, 300px" className="object-cover" />
                   </div>
                 ))}
               </div>

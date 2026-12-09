@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
+import { withBasePath } from "@/lib/base-path";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { CursorSpotlight } from "@/components/CursorSpotlight";
 import "./globals.css";
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
     siteName: "Umair Ahmed",
     title: "Umair Ahmed — AI Engineer",
     description,
-    images: [{ url: profile.photo, width: 800, height: 800, alt: "Portrait of Umair Ahmed" }],
+    images: [{ url: withBasePath(profile.photo), width: 800, height: 800, alt: "Portrait of Umair Ahmed" }],
   },
-  twitter: { card: "summary", title: "Umair Ahmed — AI Engineer", description, images: [profile.photo] },
+  twitter: { card: "summary", title: "Umair Ahmed — AI Engineer", description, images: [withBasePath(profile.photo)] },
 };
 
 export const viewport: Viewport = { themeColor: "#f7f8fb" };

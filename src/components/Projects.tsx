@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
+import { withBasePath } from "@/lib/base-path";
 import { ProjectBrowser } from "./ProjectBrowser";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
@@ -19,10 +20,10 @@ function FeaturedCard({ p, index }: { p: Project; index: number }) {
                   controls
                   preload="none"
                   playsInline
-                  poster={p.video.poster}
+                  poster={withBasePath(p.video.poster)}
                   className="aspect-video w-full rounded-xl border border-line bg-black"
                 >
-                  <source src={p.video.src} type="video/mp4" />
+                  <source src={withBasePath(p.video.src)} type="video/mp4" />
                   Your browser does not support embedded video.
                 </video>
               )}
@@ -31,7 +32,7 @@ function FeaturedCard({ p, index }: { p: Project; index: number }) {
                   {p.images.map((img) => (
                     <div key={img.src} className="relative aspect-video overflow-hidden rounded-xl border border-line">
                       <Image
-                        src={img.src}
+                        src={withBasePath(img.src)}
                         alt={img.alt}
                         fill
                         sizes="(max-width: 768px) 45vw, 250px"

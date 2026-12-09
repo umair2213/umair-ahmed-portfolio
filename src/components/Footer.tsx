@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { withBasePath } from "@/lib/base-path";
 
 export function Footer() {
   return (
@@ -8,7 +9,7 @@ export function Footer() {
         <ul className="flex gap-6">
           <li><a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink">GitHub</a></li>
           <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ink">LinkedIn</a></li>
-          <li><a href={profile.cv} download className="hover:text-ink">CV</a></li>
+          <li><a href={withBasePath(profile.cv)} download className="hover:text-ink">CV</a></li>
         </ul>
       </div>
     </footer>
