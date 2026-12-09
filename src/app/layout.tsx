@@ -37,7 +37,8 @@ export const viewport: Viewport = { themeColor: "#f7f8fb" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    // suppressHydrationWarning: the theme script sets data-theme on <html> before React hydrates, which is intentional.
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
