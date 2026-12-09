@@ -3,6 +3,8 @@ export const profile = {
   title: "AI Engineer",
   location: "Pakistan",
   email: "umair.ahmed2246@gmail.com",
+  /** Mobile number in international format, used for tel: links. */
+  phone: "+92 3272399349",
   github: "https://github.com/umair2213",
   linkedin: "https://www.linkedin.com/in/umair-ahmed224/",
   cv: "/assets/cv/Umair_Ahmed_CV.pdf",

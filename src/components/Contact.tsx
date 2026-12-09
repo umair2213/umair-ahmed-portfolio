@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { profile } from "@/data/profile";
 import { ContactForm } from "./ContactForm";
 import { GithubIcon, LinkedinIcon } from "./Icons";
@@ -21,6 +21,13 @@ export function Contact() {
             Or email directly:{" "}
             <a href={`mailto:${profile.email}`} className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
               {profile.email}
+            </a>
+          </p>
+          <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted">
+            <Phone size={16} aria-hidden="true" />
+            Or call or message:{" "}
+            <a href={`tel:${profile.phone.replace(/\s+/g, "")}`} className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
+              {profile.phone}
             </a>
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
